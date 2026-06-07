@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Gate Consolidated Services, LLC</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0a1628; --navy-mid:#112240; --navy-light:#1a3a5c;
+  --gold:#c9a84c; --gold-light:#e8c97a; --white:#f8f6f0;
+  --gray:#8a9bb0; --accent:#1e90c8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh;padding-top:72px;}
+.page.active{display:block;}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,22,40,0.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,168,76,0.2);height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;cursor:pointer;}
+.logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--navy);letter-spacing:1px;}
+.logo-text{display:flex;flex-direction:column;}
+.logo-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:var(--white);line-height:1;}
+.logo-sub{font-size:10px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;}
+.nav-links{display:flex;gap:2px;list-style:none;}
+.nav-links a{text-decoration:none;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--gray);padding:8px 16px;border-radius:4px;transition:all 0.2s;cursor:pointer;}
+.nav-links a:hover,.nav-links a.active-link{color:var(--white);background:rgba(201,168,76,0.1);}
+.nav-cta{background:var(--gold)!important;color:var(--navy)!important;font-weight:500!important;padding:10px 20px!important;border-radius:4px;}
+.nav-cta:hover{background:var(--gold-light)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);transition:0.3s;border-radius:2px;}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;background:rgba(10,22,40,0.98);border-bottom:1px solid rgba(201,168,76,0.2);flex-direction:column;padding:16px 5%;z-index:999;gap:4px;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{text-decoration:none;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--gray);padding:12px 16px;border-radius:4px;display:block;transition:all 0.2s;cursor:pointer;}
+.mobile-nav a:hover{color:var(--white);background:rgba(201,168,76,0.1);}
+.mobile-nav .nav-cta{background:var(--gold)!important;color:var(--navy)!important;font-weight:500!important;margin-top:8px;}
+
+/* UTILITIES */
+.section-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,4vw,58px);letter-spacing:2px;line-height:1;margin-bottom:20px;}
+.section-sub{font-size:16px;color:var(--gray);max-width:560px;line-height:1.7;font-weight:300;}
+.section{padding:100px 5%;}
+.btn-primary{display:inline-block;background:var(--gold);color:var(--navy);border:none;padding:16px 36px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all 0.2s;cursor:pointer;}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-outline{display:inline-block;background:transparent;color:var(--white);border:1px solid rgba(248,246,240,0.3);padding:16px 36px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:400;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all 0.2s;cursor:pointer;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+.btn-dark{display:inline-block;background:var(--navy);color:var(--gold);border:none;padding:18px 44px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all 0.2s;white-space:nowrap;cursor:pointer;}
+.btn-dark:hover{background:var(--navy-mid);transform:translateY(-2px);}
+
+/* IMAGE HERO */
+.img-hero{position:relative;min-height:520px;display:flex;align-items:center;overflow:hidden;}
+.img-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 8s ease;}
+.img-hero:hover .img-hero-bg{transform:scale(1.04);}
+.img-hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(10,22,40,0.92) 0%,rgba(10,22,40,0.72) 55%,rgba(10,22,40,0.28) 100%);}
+.img-hero-content{position:relative;z-index:2;padding:90px 5% 80px;max-width:760px;}
+.img-hero-tag{display:inline-flex;align-items:center;gap:10px;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.35);border-radius:100px;padding:7px 18px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;}
+.img-hero-tag::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.5);}}
+.img-hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(50px,6.5vw,86px);line-height:0.95;letter-spacing:2px;margin-bottom:22px;text-shadow:0 2px 20px rgba(0,0,0,0.4);}
+.img-hero-title em{font-style:normal;color:var(--gold);display:block;}
+.img-hero-desc{font-size:17px;line-height:1.75;color:rgba(248,246,240,0.82);max-width:580px;margin-bottom:40px;font-weight:300;}
+.img-hero-desc strong{color:var(--white);font-weight:400;}
+.img-hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.img-hero-breadcrumb{position:absolute;bottom:28px;left:5%;z-index:2;font-size:12px;color:rgba(248,246,240,0.4);letter-spacing:0.5px;}
+.img-hero-breadcrumb span{color:var(--gold);}
+
+/* HOME HERO */
+.home-hero{position:relative;min-height:calc(100vh - 72px);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:80px 5%;overflow:hidden;}
+.home-hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1600&q=80');background-size:cover;background-position:center;transition:transform 8s ease;}
+.home-hero:hover .home-hero-bg{transform:scale(1.03);}
+.home-hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(10,22,40,0.94) 0%,rgba(10,22,40,0.78) 55%,rgba(10,22,40,0.3) 100%);}
+.home-hero-content{position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);border-radius:100px;padding:6px 16px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:32px;}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite;}
+.home-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,6vw,88px);line-height:0.95;letter-spacing:2px;margin-bottom:28px;}
+.home-hero h1 em{font-style:normal;color:var(--gold);display:block;}
+.home-hero p{font-size:17px;line-height:1.7;color:rgba(248,246,240,0.8);max-width:480px;margin-bottom:44px;font-weight:300;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.hero-visual{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;}
+.hero-graphic{position:relative;width:460px;height:460px;}
+.globe-ring{position:absolute;border-radius:50%;border:1px solid rgba(201,168,76,0.15);top:50%;left:50%;transform:translate(-50%,-50%);animation:spin 20s linear infinite;}
+.globe-ring:nth-child(1){width:270px;height:270px;}
+.globe-ring:nth-child(2){width:370px;height:370px;animation-duration:30s;animation-direction:reverse;border-color:rgba(30,144,200,0.1);}
+.globe-ring:nth-child(3){width:450px;height:450px;animation-duration:45s;}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg);}to{transform:translate(-50%,-50%) rotate(360deg);}}
+.globe-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:175px;height:175px;border-radius:50%;background:linear-gradient(135deg,var(--navy-mid),var(--navy-light));border:2px solid rgba(201,168,76,0.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.globe-wg{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:4px;color:var(--gold);line-height:1;}
+.globe-sub{font-size:9px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;text-align:center;}
+.home-breadcrumb{position:absolute;bottom:28px;left:5%;z-index:3;font-size:12px;color:rgba(248,246,240,0.4);letter-spacing:0.5px;}
+.home-breadcrumb span{color:var(--gold);}
+
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--navy-mid);border-top:1px solid rgba(201,168,76,0.1);border-bottom:1px solid rgba(201,168,76,0.1);}
+.stat-item{padding:40px 5%;text-align:center;border-right:1px solid rgba(201,168,76,0.1);}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--gold);line-height:1;}
+.stat-label{font-size:13px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-top:8px;}
+
+/* FEATURES GRID */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;background:rgba(201,168,76,0.08);}
+.feature-card{background:var(--navy);padding:44px 36px;transition:background 0.3s;}
+.feature-card:hover{background:var(--navy-mid);}
+.feature-icon{width:52px;height:52px;border:1px solid rgba(201,168,76,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;font-size:22px;}
+.feature-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;margin-bottom:12px;color:var(--white);}
+.feature-desc{font-size:14px;line-height:1.7;color:var(--gray);font-weight:300;}
+
+/* CTA BAND */
+.cta-band{background:linear-gradient(135deg,var(--gold) 0%,#a8852e 100%);padding:80px 5%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;}
+.cta-band h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,3.5vw,52px);letter-spacing:2px;color:var(--navy);line-height:1;}
+.cta-band p{font-size:15px;color:rgba(10,22,40,0.7);margin-top:10px;font-weight:300;}
+
+/* SERVICES */
+.services-why{background:var(--navy-mid);border-bottom:1px solid rgba(201,168,76,0.08);padding:100px 5%;}
+.services-list{padding:80px 5%;}
+.service-block{display:grid;grid-template-columns:80px 1fr;gap:40px;padding:52px 0;border-bottom:1px solid rgba(201,168,76,0.08);align-items:start;}
+.service-num{font-family:'Bebas Neue',sans-serif;font-size:60px;color:rgba(201,168,76,0.2);line-height:1;}
+.service-content h3{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;color:var(--white);margin-bottom:12px;}
+.service-content p{font-size:15px;color:var(--gray);line-height:1.7;max-width:680px;font-weight:300;}
+.service-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+.tag{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);color:var(--gold);font-size:12px;letter-spacing:1px;padding:6px 14px;border-radius:100px;text-transform:uppercase;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;min-height:60vh;}
+.about-content{padding:80px 5%;background:var(--navy-mid);}
+.about-info{padding:80px 5%;}
+.info-block{margin-bottom:44px;}
+.info-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.info-value{font-size:16px;color:var(--white);line-height:1.6;}
+.divider{height:1px;background:rgba(201,168,76,0.1);margin:32px 0;}
+.values-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px;}
+.value-card{background:var(--navy);border:1px solid rgba(201,168,76,0.1);border-radius:8px;padding:32px;}
+.value-card h4{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--gold);margin-bottom:10px;}
+.value-card p{font-size:14px;color:var(--gray);line-height:1.7;font-weight:300;}
+
+/* QUOTE FORM */
+.quote-layout{display:grid;grid-template-columns:1fr 1.2fr;}
+.quote-sidebar{background:var(--navy-mid);padding:80px 5%;border-right:1px solid rgba(201,168,76,0.1);}
+.quote-form-area{padding:80px 5%;}
+.form-group{margin-bottom:28px;}
+.form-label{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);margin-bottom:10px;}
+.form-input,.form-select,.form-textarea{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.15);border-radius:4px;padding:14px 18px;font-family:'DM Sans',sans-serif;font-size:15px;color:var(--white);transition:border-color 0.2s;outline:none;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(138,155,176,0.5);}
+.form-select option{background:var(--navy-mid);color:var(--white);}
+.form-textarea{resize:vertical;min-height:120px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-submit{width:100%;padding:18px;background:var(--gold);color:var(--navy);border:none;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+.form-submit:hover{background:var(--gold-light);transform:translateY(-2px);}
+.form-submit:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+.quote-success{display:none;background:rgba(30,200,100,0.1);border:1px solid rgba(30,200,100,0.3);border-radius:8px;padding:28px;margin-top:24px;text-align:center;}
+.quote-success h4{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:#4ecb7a;margin-bottom:8px;}
+.quote-success p{font-size:14px;color:var(--gray);font-weight:300;line-height:1.7;}
+.qi-icon{width:44px;height:44px;border:1px solid rgba(201,168,76,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;margin-top:2px;}
+.quote-info-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:36px;}
+.qi-title{font-size:15px;font-weight:500;color:var(--white);margin-bottom:4px;}
+.qi-desc{font-size:13px;color:var(--gray);line-height:1.6;font-weight:300;}
+
+/* TRACKING */
+.track-layout{padding:80px 5%;max-width:860px;margin:0 auto;}
+.track-box{background:var(--navy-mid);border:1px solid rgba(201,168,76,0.15);border-radius:12px;padding:48px;margin-bottom:32px;}
+.track-input-row{display:flex;gap:12px;margin-top:24px;}
+.track-input-row .form-input{flex:1;font-size:18px;letter-spacing:3px;text-transform:uppercase;padding:18px 24px;}
+.track-btn{padding:18px 32px;background:var(--gold);color:var(--navy);border:none;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.track-btn:hover{background:var(--gold-light);}
+.track-result{display:none;background:var(--navy-mid);border:1px solid rgba(201,168,76,0.15);border-radius:12px;overflow:hidden;margin-top:32px;animation:fadeUp 0.4s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.track-not-found{display:none;text-align:center;padding:52px;background:var(--navy-mid);border:1px solid rgba(201,168,76,0.1);border-radius:12px;margin-top:32px;animation:fadeUp 0.4s ease;}
+.track-not-found .nf-icon{font-size:52px;margin-bottom:16px;opacity:0.35;}
+.track-not-found h4{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--white);margin-bottom:10px;}
+.track-not-found p{font-size:14px;color:var(--gray);font-weight:300;}
+.track-not-found a{color:var(--gold);text-decoration:none;}
+.track-header{background:rgba(201,168,76,0.06);border-bottom:1px solid rgba(201,168,76,0.1);padding:24px 36px;display:flex;justify-content:space-between;align-items:center;}
+.track-id{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:var(--gold);}
+.status-badge{font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:6px 16px;border-radius:100px;}
+.status-transit{background:rgba(30,144,200,0.1);border:1px solid rgba(30,144,200,0.3);color:#5ab8e8;}
+.status-delivery{background:rgba(255,165,0,0.1);border:1px solid rgba(255,165,0,0.3);color:#ffa500;}
+.status-delivered{background:rgba(30,200,100,0.1);border:1px solid rgba(30,200,100,0.3);color:#4ecb7a;}
+.track-body{padding:36px;}
+.track-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:40px;}
+.ti-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:6px;}
+.ti-value{font-size:16px;color:var(--white);font-weight:500;}
+.timeline{position:relative;padding-left:28px;}
+.timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:1px;background:rgba(201,168,76,0.15);}
+.tl-item{position:relative;padding-bottom:28px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{position:absolute;left:-28px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--gold);border:3px solid var(--navy-mid);}
+.tl-dot.done{background:rgba(201,168,76,0.25);border-color:rgba(201,168,76,0.3);}
+.tl-date{font-size:12px;color:var(--gray);margin-bottom:4px;}
+.tl-event{font-size:15px;color:var(--white);}
+.tl-loc{font-size:13px;color:var(--gold);margin-top:2px;}
+.timeline-label{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+
+/* FOOTER */
+footer{background:var(--navy-mid);border-top:1px solid rgba(201,168,76,0.1);padding:80px 5% 40px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px;}
+.footer-brand p{font-size:14px;color:var(--gray);line-height:1.7;margin-top:20px;font-weight:300;max-width:300px;}
+.footer-col h5{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:12px;}
+.footer-col ul li a{text-decoration:none;font-size:14px;color:var(--gray);transition:color 0.2s;font-weight:300;cursor:pointer;}
+.footer-col ul li a:hover{color:var(--white);}
+
+/* SOCIAL ICONS */
+.social-links{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;}
+.social-btn{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;transition:all 0.2s;border:1px solid rgba(201,168,76,0.2);background:rgba(201,168,76,0.05);color:var(--gray);}
+.social-btn:hover{transform:translateY(-3px);border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.12);}
+.social-btn.fb:hover{border-color:#1877f2;color:#1877f2;background:rgba(24,119,242,0.1);}
+.social-btn.ig:hover{border-color:#e1306c;color:#e1306c;background:rgba(225,48,108,0.1);}
+.social-btn.li:hover{border-color:#0a66c2;color:#0a66c2;background:rgba(10,102,194,0.1);}
+.social-btn.tw:hover{border-color:#1da1f2;color:#1da1f2;background:rgba(29,161,242,0.1);}
+.social-btn.wa:hover{border-color:#25d366;color:#25d366;background:rgba(37,211,102,0.1);}
+
+.footer-bottom{border-top:1px solid rgba(201,168,76,0.08);padding-top:32px;display:flex;justify-content:space-between;align-items:center;}
+.footer-bottom p{font-size:13px;color:var(--gray);font-weight:300;}
+.footer-legal{font-size:12px;color:rgba(138,155,176,0.55);text-align:right;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .home-hero{grid-template-columns:1fr;padding:60px 5%;}
+  .hero-visual{display:none;}
+  .stats-bar{grid-template-columns:repeat(2,1fr);}
+  .features-grid{grid-template-columns:1fr;}
+  .cta-band{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .quote-layout{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .track-info-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .track-input-row{flex-direction:column;}
+  .track-box{padding:32px 24px;}
+  .track-body{padding:24px;}
+  .img-hero{min-height:420px;}
+  .img-hero-content{padding:70px 5% 60px;}
+  .img-hero-title{font-size:clamp(42px,10vw,60px);}
+}
+@media(max-width:600px){
+  .stats-bar{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .track-info-grid{grid-template-columns:1fr;}
+  .values-grid{grid-template-columns:1fr;}
+  .service-block{grid-template-columns:1fr;gap:12px;}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-icon">WG</div>
+    <div class="logo-text">
+      <span class="logo-name">Water Gate</span>
+      <span class="logo-sub">Consolidated Services</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" data-page="home" class="active-link">Home</a></li>
+    <li><a onclick="showPage('services')" data-page="services">Services</a></li>
+    <li><a onclick="showPage('about')" data-page="about">About</a></li>
+    <li><a onclick="showPage('tracking')" data-page="tracking">Track Order</a></li>
+    <li><a onclick="showPage('quote')" data-page="quote" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a onclick="showPage('home');closeMobileNav()">Home</a>
+  <a onclick="showPage('services');closeMobileNav()">Services</a>
+  <a onclick="showPage('about');closeMobileNav()">About</a>
+  <a onclick="showPage('tracking');closeMobileNav()">Track Order</a>
+  <a onclick="showPage('quote');closeMobileNav()" class="nav-cta">Get a Quote</a>
+</div>
+
+<!-- ============================================================
+     HOME PAGE
+     ============================================================ -->
+<div class="page active" id="page-home">
+
+  <section class="home-hero">
+    <div class="home-hero-bg"></div>
+    <div class="home-hero-overlay"></div>
+    <div class="home-hero-content">
+      <div class="hero-badge"><span></span> Georgia Registered LLC</div>
+      <h1>Moving <em>The World</em> Forward</h1>
+      <p>Water Gate Consolidated Services delivers end-to-end logistics solutions across the United States. Reliability, transparency, and precision — every shipment, every time.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('quote')">Get a Quote</button>
+        <button class="btn-outline" onclick="showPage('services')">Our Services</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-graphic">
+        <div class="globe-ring"></div>
+        <div class="globe-ring"></div>
+        <div class="globe-ring"></div>
+        <div class="globe-center">
+          <div class="globe-wg">WG</div>
+          <div class="globe-sub">Consolidated<br>Services</div>
+        </div>
+      </div>
+    </div>
+    <div class="home-breadcrumb">Water Gate <span>›</span> Home</div>
+  </section>
+
+  <!-- STATS BAR — counts up with JS -->
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-item"><div class="stat-num" data-target="50" data-suffix="+">0</div><div class="stat-label">States Covered</div></div>
+    <div class="stat-item"><div class="stat-num" data-target="10000" data-suffix="+" data-format="short">0</div><div class="stat-label">Shipments Delivered</div></div>
+    <div class="stat-item"><div class="stat-num" data-target="99" data-suffix="%">0</div><div class="stat-label">On-Time Delivery</div></div>
+    <div class="stat-item"><div class="stat-num" data-target="0" data-static="24/7">24/7</div><div class="stat-label">Customer Support</div></div>
+  </div>
+
+  <section class="section">
+    <div class="section-eyebrow">Why Choose Us</div>
+    <h2 class="section-title">Built for Modern<br>Logistics Demands</h2>
+    <p class="section-sub">From small parcels to large freight, Water Gate handles it all with precision and care.</p>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">🚚</div><div class="feature-title">Domestic Freight</div><p class="feature-desc">Comprehensive domestic shipping across all 50 states. Ground, express, and LTL options for every business need.</p></div>
+      <div class="feature-card"><div class="feature-icon">📦</div><div class="feature-title">Parcel Delivery</div><p class="feature-desc">Fast and reliable parcel delivery with real-time tracking and secure handling from pick-up to drop-off.</p></div>
+      <div class="feature-card"><div class="feature-icon">🏭</div><div class="feature-title">Warehouse Solutions</div><p class="feature-desc">State-of-the-art warehousing and distribution services, strategically located for maximum efficiency.</p></div>
+      <div class="feature-card"><div class="feature-icon">📊</div><div class="feature-title">Supply Chain</div><p class="feature-desc">End-to-end supply chain management and consulting to optimize your business operations and reduce costs.</p></div>
+      <div class="feature-card"><div class="feature-icon">🔒</div><div class="feature-title">Secure Shipping</div><p class="feature-desc">Full cargo insurance options and secure transport protocols ensure your goods arrive safely and intact.</p></div>
+      <div class="feature-card"><div class="feature-icon">🌐</div><div class="feature-title">Live Tracking</div><p class="feature-desc">Real-time shipment tracking available around the clock. Know exactly where your cargo is at any moment.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div><h2>Ready to Ship with Confidence?</h2><p>Get a custom quote tailored to your shipping needs — fast and free.</p></div>
+    <button class="btn-dark" onclick="showPage('quote')">Request a Quote →</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="pointer-events:none;"><div class="logo-icon">WG</div><div class="logo-text"><span class="logo-name">Water Gate</span><span class="logo-sub">Consolidated Services</span></div></div>
+        <p>Delivering trusted logistics solutions across the United States. Registered in Georgia, serving America.</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" class="social-btn fb" title="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" class="social-btn ig" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="social-btn li" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://twitter.com" target="_blank" class="social-btn tw" title="Twitter / X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4l16 16M4 20L20 4" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M20 4l-7.5 9.5M4 4l7.5 9.5-7.5 10.5h3.5l6-8 6 8H22L14.5 13.5"/></svg>
+          </a>
+          <a href="https://wa.me/17707001234" target="_blank" class="social-btn wa" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.58A12 12 0 0012 24c6.63 0 12-5.37 12-12 0-3.19-1.24-6.2-3.48-8.52zm-8.52 18c-1.79 0-3.54-.48-5.08-1.38l-.36-.22-3.7.94.99-3.6-.23-.37A9.94 9.94 0 012 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10zm5.44-7.35c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.48-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17 0-.37-.02-.57-.02s-.52.07-.79.37c-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.19-.57-.34z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('services')">Services</a></li><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('quote')">Get a Quote</a></li><li><a onclick="showPage('tracking')">Track Order</a></li></ul></div>
+      <div class="footer-col"><h5>Services</h5><ul><li><a onclick="showPage('services')">Domestic Freight</a></li><li><a onclick="showPage('services')">Parcel Delivery</a></li><li><a onclick="showPage('services')">Warehousing</a></li><li><a onclick="showPage('services')">Freight Brokerage</a></li><li><a onclick="showPage('services')">Supply Chain</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><ul><li><a href="mailto:info@watergate-logistics.com">info@watergate-logistics.com</a></li><li><a href="tel:+17707001234">+1 (770) 700-1234</a></li><li><a>267 Langley Dr, Suite 1063</a></li><li><a>Lawrenceville, GA 30046</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Water Gate Consolidated Services, LLC. All rights reserved.</p>
+      <p class="footer-legal">Domestic LLC · Georgia · Any Legal Purpose<br>267 Langley Dr, Suite 1063, Lawrenceville, GA 30046</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     SERVICES PAGE
+     ============================================================ -->
+<div class="page" id="page-services">
+  <div class="img-hero">
+    <div class="img-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1553413077-190dd305871c?w=1600&q=80');"></div>
+    <div class="img-hero-overlay"></div>
+    <div class="img-hero-content">
+      <div class="img-hero-tag">What We Do</div>
+      <h1 class="img-hero-title">Our <em>Services</em></h1>
+      <p class="img-hero-desc">Comprehensive logistics solutions for businesses of every size. From domestic freight to last-mile delivery — <strong>we carry your cargo so you can carry on.</strong></p>
+      <div class="img-hero-btns">
+        <button class="btn-primary" onclick="showPage('quote')">Get a Free Quote</button>
+        <button class="btn-outline" onclick="showPage('tracking')">Track a Shipment</button>
+      </div>
+    </div>
+    <div class="img-hero-breadcrumb">Water Gate <span>›</span> Services</div>
+  </div>
+
+  <div class="services-why">
+    <div class="section-eyebrow">Why Choose Us</div>
+    <h2 class="section-title">Built for Modern<br>Logistics Demands</h2>
+    <p class="section-sub">From small parcels to large freight, Water Gate handles it all with precision and care.</p>
+    <div class="features-grid" style="margin-top:60px;">
+      <div class="feature-card"><div class="feature-icon">🚚</div><div class="feature-title">Domestic Freight</div><p class="feature-desc">Comprehensive domestic shipping across all 50 states with ground, express, and LTL options.</p></div>
+      <div class="feature-card"><div class="feature-icon">📦</div><div class="feature-title">Parcel Delivery</div><p class="feature-desc">Fast and reliable parcel delivery with real-time tracking and secure handling.</p></div>
+      <div class="feature-card"><div class="feature-icon">🏭</div><div class="feature-title">Warehouse Solutions</div><p class="feature-desc">State-of-the-art warehousing and distribution, strategically located for maximum efficiency.</p></div>
+      <div class="feature-card"><div class="feature-icon">📊</div><div class="feature-title">Supply Chain</div><p class="feature-desc">End-to-end supply chain management and consulting to optimize operations and reduce costs.</p></div>
+      <div class="feature-card"><div class="feature-icon">🔒</div><div class="feature-title">Secure Shipping</div><p class="feature-desc">Full cargo insurance and secure transport protocols ensure your goods arrive safely.</p></div>
+      <div class="feature-card"><div class="feature-icon">🌐</div><div class="feature-title">Live Tracking</div><p class="feature-desc">Real-time shipment tracking available around the clock — know exactly where your cargo is.</p></div>
+    </div>
+  </div>
+
+  <div class="services-list">
+    <div class="service-block"><div class="service-num">01</div><div class="service-content"><h3>Domestic Freight Transport</h3><p>Full truckload (FTL) and less-than-truckload (LTL) services covering the entire continental United States. Competitive rates and real-time visibility on every load.</p><div class="service-tags"><span class="tag">FTL</span><span class="tag">LTL</span><span class="tag">Dry Van</span><span class="tag">Flatbed</span><span class="tag">Refrigerated</span></div></div></div>
+    <div class="service-block"><div class="service-num">02</div><div class="service-content"><h3>Last-Mile Parcel Delivery</h3><p>From regional hubs to residential and commercial addresses, our last-mile delivery network is designed for speed and accuracy with same-day and next-day options.</p><div class="service-tags"><span class="tag">Same-Day</span><span class="tag">Next-Day</span><span class="tag">Signature Required</span><span class="tag">Contactless</span></div></div></div>
+    <div class="service-block"><div class="service-num">03</div><div class="service-content"><h3>Warehousing &amp; Distribution</h3><p>Secure, climate-controlled storage with integrated pick-and-pack and fulfillment services. Short-term or full distribution hub capacity available.</p><div class="service-tags"><span class="tag">Storage</span><span class="tag">Pick &amp; Pack</span><span class="tag">Fulfillment</span><span class="tag">Climate-Controlled</span></div></div></div>
+    <div class="service-block"><div class="service-num">04</div><div class="service-content"><h3>Supply Chain Consulting</h3><p>Our logistics specialists analyze, design, and optimize your supply chain end to end — identifying efficiencies that reduce costs and improve delivery performance.</p><div class="service-tags"><span class="tag">Optimization</span><span class="tag">Cost Reduction</span><span class="tag">Process Design</span><span class="tag">KPI Reporting</span></div></div></div>
+    <div class="service-block"><div class="service-num">05</div><div class="service-content"><h3>Specialized &amp; Oversized Cargo</h3><p>Handling oversized, heavy, or sensitive shipments with permits, escorts, and specialized equipment for machinery, industrial loads, and high-value freight.</p><div class="service-tags"><span class="tag">Heavy Haul</span><span class="tag">Oversized</span><span class="tag">Permit Loads</span><span class="tag">High Value</span></div></div></div>
+    <div class="service-block"><div class="service-num">06</div><div class="service-content"><h3>Freight Brokerage</h3><p>Matching your load with the right carrier at the right price. Our technology-enabled matching ensures optimal transit times and cost efficiency.</p><div class="service-tags"><span class="tag">Carrier Matching</span><span class="tag">Rate Negotiation</span><span class="tag">Load Board Access</span><span class="tag">Insurance</span></div></div></div>
+  </div>
+
+  <div class="cta-band">
+    <div><h2>Need a Custom Logistics Plan?</h2><p>Tell us about your shipment and we'll tailor the right solution for you.</p></div>
+    <button class="btn-dark" onclick="showPage('quote')">Get Your Quote →</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo" style="pointer-events:none;"><div class="logo-icon">WG</div><div class="logo-text"><span class="logo-name">Water Gate</span><span class="logo-sub">Consolidated Services</span></div></div><p>Delivering trusted logistics solutions across the United States. Registered in Georgia, serving America.</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" class="social-btn fb" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="https://instagram.com" target="_blank" class="social-btn ig" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://linkedin.com" target="_blank" class="social-btn li" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://twitter.com" target="_blank" class="social-btn tw" title="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4l-7.5 9.5M4 4l7.5 9.5-7.5 10.5h3.5l6-8 6 8H22L14.5 13.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+          <a href="https://wa.me/17707001234" target="_blank" class="social-btn wa" title="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.58A12 12 0 0012 24c6.63 0 12-5.37 12-12 0-3.19-1.24-6.2-3.48-8.52zm-8.52 18c-1.79 0-3.54-.48-5.08-1.38l-.36-.22-3.7.94.99-3.6-.23-.37A9.94 9.94 0 012 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10zm5.44-7.35c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.48-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17 0-.37-.02-.57-.02s-.52.07-.79.37c-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.19-.57-.34z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('services')">Services</a></li><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('quote')">Get a Quote</a></li><li><a onclick="showPage('tracking')">Track Order</a></li></ul></div>
+      <div class="footer-col"><h5>Services</h5><ul><li><a onclick="showPage('services')">Domestic Freight</a></li><li><a onclick="showPage('services')">Parcel Delivery</a></li><li><a onclick="showPage('services')">Warehousing</a></li><li><a onclick="showPage('services')">Freight Brokerage</a></li><li><a onclick="showPage('services')">Supply Chain</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><ul><li><a href="mailto:info@watergate-logistics.com">info@watergate-logistics.com</a></li><li><a href="tel:+17707001234">+1 (770) 700-1234</a></li><li><a>267 Langley Dr, Suite 1063</a></li><li><a>Lawrenceville, GA 30046</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Water Gate Consolidated Services, LLC. All rights reserved.</p><p class="footer-legal">Domestic LLC · Georgia · Any Legal Purpose<br>267 Langley Dr, Suite 1063, Lawrenceville, GA 30046</p></div>
+  </footer>
+</div>
+
+
+
+
+
+
+
+
+<!-- ============================================================
+     ABOUT PAGE
+     ============================================================ -->
+<div class="page" id="page-about">
+  <div class="img-hero">
+    <div class="img-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1600&q=80');"></div>
+    <div class="img-hero-overlay"></div>
+    <div class="img-hero-content">
+      <div class="img-hero-tag">Who We Are</div>
+      <h1 class="img-hero-title">About <em>Water Gate</em></h1>
+      <p class="img-hero-desc">A Georgia-registered domestic limited liability company built on trust, precision, and the drive to move commerce forward. <strong>Rooted in Lawrenceville. Reaching every state.</strong></p>
+      <div class="img-hero-btns">
+        <button class="btn-primary" onclick="showPage('quote')">Work With Us</button>
+        <button class="btn-outline" onclick="showPage('services')">View Services</button>
+      </div>
+    </div>
+    <div class="img-hero-breadcrumb">Water Gate <span>›</span> About</div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-content">
+      <div class="section-eyebrow">Our Story</div>
+      <h2 class="section-title">Rooted in Georgia,<br>Reaching Every State</h2>
+      <p style="font-size:15px;color:var(--gray);line-height:1.8;margin-top:24px;font-weight:300;">Water Gate Consolidated Services, LLC was founded with a single mission: to simplify logistics for businesses across the United States. Registered as a domestic limited liability company in Georgia, we are authorized for any lawful purpose — and our purpose is clear.</p>
+      <p style="font-size:15px;color:var(--gray);line-height:1.8;margin-top:16px;font-weight:300;">From our base in Lawrenceville, Georgia, we coordinate freight, parcels, and supply chain solutions with the precision of a company that knows logistics is never just about moving boxes — it's about moving businesses forward.</p>
+      <div class="divider"></div>
+      <div class="values-grid">
+        <div class="value-card"><h4>Reliability</h4><p>We deliver what we promise. Every shipment is handled with the same commitment to punctuality and care.</p></div>
+        <div class="value-card"><h4>Transparency</h4><p>Real-time tracking, clear communication, and no hidden fees — you always know what's happening with your cargo.</p></div>
+        <div class="value-card"><h4>Integrity</h4><p>We operate with honesty in every interaction, treating your freight as if it were our own.</p></div>
+        <div class="value-card"><h4>Innovation</h4><p>Continuously improving our processes and technology to deliver smarter, faster logistics solutions.</p></div>
+      </div>
+    </div>
+    <div class="about-info">
+      <div class="section-eyebrow">Company Details</div>
+      <div class="info-block"><div class="info-label">Legal Name</div><div class="info-value">Water Gate Consolidated Services, LLC</div></div>
+      <div class="divider"></div>
+      <div class="info-block"><div class="info-label">Entity Type</div><div class="info-value">Domestic Limited Liability Company</div></div>
+      <div class="divider"></div>
+      <div class="info-block"><div class="info-label">State of Registration</div><div class="info-value">Georgia, USA</div></div>
+      <div class="divider"></div>
+      <div class="info-block"><div class="info-label">Business Purpose</div><div class="info-value">Any Legal Purpose</div></div>
+      <div class="divider"></div>
+      <div class="info-block"><div class="info-label">Registered Address</div><div class="info-value">267 Langley Dr, Suite 1063<br>Lawrenceville, GA 30046<br>United States</div></div>
+      <div class="divider"></div>
+      <div class="info-block"><div class="info-label">Contact</div><div class="info-value" style="color:var(--gold);">info@watergate-logistics.com</div></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo" style="pointer-events:none;"><div class="logo-icon">WG</div><div class="logo-text"><span class="logo-name">Water Gate</span><span class="logo-sub">Consolidated Services</span></div></div><p>Delivering trusted logistics solutions across the United States. Registered in Georgia, serving America.</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" class="social-btn fb" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="https://instagram.com" target="_blank" class="social-btn ig" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://linkedin.com" target="_blank" class="social-btn li" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://twitter.com" target="_blank" class="social-btn tw" title="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M20 4l-7.5 9.5M4 4l7.5 9.5-7.5 10.5h3.5l6-8 6 8H22L14.5 13.5"/></svg></a>
+          <a href="https://wa.me/17707001234" target="_blank" class="social-btn wa" title="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.58A12 12 0 0012 24c6.63 0 12-5.37 12-12 0-3.19-1.24-6.2-3.48-8.52zm-8.52 18c-1.79 0-3.54-.48-5.08-1.38l-.36-.22-3.7.94.99-3.6-.23-.37A9.94 9.94 0 012 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10zm5.44-7.35c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.48-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17 0-.37-.02-.57-.02s-.52.07-.79.37c-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.19-.57-.34z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('services')">Services</a></li><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('quote')">Get a Quote</a></li><li><a onclick="showPage('tracking')">Track Order</a></li></ul></div>
+      <div class="footer-col"><h5>Services</h5><ul><li><a onclick="showPage('services')">Domestic Freight</a></li><li><a onclick="showPage('services')">Parcel Delivery</a></li><li><a onclick="showPage('services')">Warehousing</a></li><li><a onclick="showPage('services')">Freight Brokerage</a></li><li><a onclick="showPage('services')">Supply Chain</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><ul><li><a href="mailto:info@watergate-logistics.com">info@watergate-logistics.com</a></li><li><a href="tel:+17707001234">+1 (770) 700-1234</a></li><li><a>267 Langley Dr, Suite 1063</a></li><li><a>Lawrenceville, GA 30046</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Water Gate Consolidated Services, LLC. All rights reserved.</p><p class="footer-legal">Domestic LLC · Georgia · Any Legal Purpose<br>267 Langley Dr, Suite 1063, Lawrenceville, GA 30046</p></div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     GET A QUOTE PAGE
+     ============================================================ -->
+<div class="page" id="page-quote">
+  <div class="img-hero">
+    <div class="img-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1600&q=80');"></div>
+    <div class="img-hero-overlay"></div>
+    <div class="img-hero-content">
+      <div class="img-hero-tag">Free Estimate</div>
+      <h1 class="img-hero-title">Get a <em>Custom Quote</em></h1>
+      <p class="img-hero-desc">Tell us about your shipment and our team will respond with a tailored, no-obligation quote within <strong>24 hours — often the same business day.</strong></p>
+      <div class="img-hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('quoteForm').scrollIntoView({behavior:'smooth'})">Fill Out the Form ↓</button>
+        <button class="btn-outline" onclick="showPage('tracking')">Track a Shipment</button>
+      </div>
+    </div>
+    <div class="img-hero-breadcrumb">Water Gate <span>›</span> Get a Quote</div>
+  </div>
+
+  <div class="quote-layout" id="quoteForm">
+    <div class="quote-sidebar">
+      <div class="section-eyebrow">Free Estimate</div>
+      <h2 class="section-title">Get a<br>Custom Quote</h2>
+      <p style="font-size:15px;color:var(--gray);line-height:1.7;margin:24px 0 48px;font-weight:300;">Fill in the form and our team will respond with a tailored quote within 24 hours.</p>
+      <div class="quote-info-item"><div class="qi-icon">⚡</div><div><div class="qi-title">Fast Response</div><div class="qi-desc">Quotes delivered within 24 hours, often the same business day.</div></div></div>
+      <div class="quote-info-item"><div class="qi-icon">💼</div><div><div class="qi-title">No Obligation</div><div class="qi-desc">Our quotes are free and come with zero commitment required.</div></div></div>
+      <div class="quote-info-item"><div class="qi-icon">📍</div><div><div class="qi-title">Office Address</div><div class="qi-desc">267 Langley Dr, Suite 1063<br>Lawrenceville, GA 30046, USA</div></div></div>
+    </div>
+    <div class="quote-form-area">
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;margin-bottom:40px;color:var(--gold);">Shipment Details</h3>
+      <div id="quoteFormWrap">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name *</label><input type="text" id="q_fname" class="form-input" placeholder="John" required></div>
+          <div class="form-group"><label class="form-label">Last Name *</label><input type="text" id="q_lname" class="form-input" placeholder="Doe" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Email Address *</label><input type="email" id="q_email" class="form-input" placeholder="john@company.com" required></div>
+          <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" id="q_phone" class="form-input" placeholder="+1 (000) 000-0000"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Company Name</label><input type="text" id="q_company" class="form-input" placeholder="Your Company LLC"></div>
+        <div class="form-group"><label class="form-label">Service Type *</label>
+          <select id="q_service" class="form-select" required>
+            <option value="">Select a service...</option>
+            <option>Domestic Freight Transport (FTL)</option>
+            <option>Domestic Freight Transport (LTL)</option>
+            <option>Last-Mile Parcel Delivery</option>
+            <option>Warehousing &amp; Distribution</option>
+            <option>Specialized / Oversized Cargo</option>
+            <option>Freight Brokerage</option>
+            <option>Supply Chain Consulting</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Origin City / State *</label><input type="text" id="q_origin" class="form-input" placeholder="e.g. Atlanta, GA" required></div>
+          <div class="form-group"><label class="form-label">Destination City / State *</label><input type="text" id="q_dest" class="form-input" placeholder="e.g. Dallas, TX" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Estimated Weight (lbs)</label><input type="number" id="q_weight" class="form-input" placeholder="0" min="0"></div>
+          <div class="form-group"><label class="form-label">Desired Ship Date</label><input type="date" id="q_date" class="form-input"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Additional Notes</label><textarea id="q_notes" class="form-textarea" placeholder="Describe your cargo, special handling requirements, or any other details..."></textarea></div>
+        <div id="quoteError" style="display:none;background:rgba(200,50,50,0.1);border:1px solid rgba(200,50,50,0.3);border-radius:6px;padding:14px 18px;font-size:14px;color:#e07070;margin-bottom:16px;"></div>
+        <button class="form-submit" id="quoteSubmitBtn" onclick="submitQuote()">Submit Quote Request →</button>
+      </div>
+      <div class="quote-success" id="quoteSuccess">
+        <h4>✓ Quote Request Received!</h4>
+        <p>Thank you! Your request has been sent to the Water Gate team.<br>We'll respond to <strong id="confirmEmail"></strong> within 24 hours with your tailored quote.</p>
+        <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(201,168,76,0.15);">
+          <p style="font-size:13px;color:var(--gray);">Reference #: <strong style="color:var(--gold);" id="quoteRef"></strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo" style="pointer-events:none;"><div class="logo-icon">WG</div><div class="logo-text"><span class="logo-name">Water Gate</span><span class="logo-sub">Consolidated Services</span></div></div><p>Delivering trusted logistics solutions across the United States. Registered in Georgia, serving America.</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" class="social-btn fb"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="https://instagram.com" target="_blank" class="social-btn ig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://linkedin.com" target="_blank" class="social-btn li"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://twitter.com" target="_blank" class="social-btn tw"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M20 4l-7.5 9.5M4 4l7.5 9.5-7.5 10.5h3.5l6-8 6 8H22L14.5 13.5"/></svg></a>
+          <a href="https://wa.me/17707001234" target="_blank" class="social-btn wa"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.58A12 12 0 0012 24c6.63 0 12-5.37 12-12 0-3.19-1.24-6.2-3.48-8.52zm-8.52 18c-1.79 0-3.54-.48-5.08-1.38l-.36-.22-3.7.94.99-3.6-.23-.37A9.94 9.94 0 012 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10zm5.44-7.35c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.48-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17 0-.37-.02-.57-.02s-.52.07-.79.37c-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.19-.57-.34z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('services')">Services</a></li><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('quote')">Get a Quote</a></li><li><a onclick="showPage('tracking')">Track Order</a></li></ul></div>
+      <div class="footer-col"><h5>Services</h5><ul><li><a onclick="showPage('services')">Domestic Freight</a></li><li><a onclick="showPage('services')">Parcel Delivery</a></li><li><a onclick="showPage('services')">Warehousing</a></li><li><a onclick="showPage('services')">Freight Brokerage</a></li><li><a onclick="showPage('services')">Supply Chain</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><ul><li><a href="mailto:info@watergate-logistics.com">info@watergate-logistics.com</a></li><li><a href="tel:+17707001234">+1 (770) 700-1234</a></li><li><a>267 Langley Dr, Suite 1063</a></li><li><a>Lawrenceville, GA 30046</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Water Gate Consolidated Services, LLC. All rights reserved.</p><p class="footer-legal">Domestic LLC · Georgia · Any Legal Purpose<br>267 Langley Dr, Suite 1063, Lawrenceville, GA 30046</p></div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     TRACK ORDER PAGE
+     ============================================================ -->
+<div class="page" id="page-tracking">
+  <div class="img-hero">
+    <div class="img-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1600&q=80');"></div>
+    <div class="img-hero-overlay"></div>
+    <div class="img-hero-content">
+      <div class="img-hero-tag">Real-Time Updates</div>
+      <h1 class="img-hero-title">Track Your <em>Shipment</em></h1>
+      <p class="img-hero-desc">Enter your Water Gate tracking number to get <strong>live updates on your cargo's location</strong> — from pickup to final delivery, every step of the way.</p>
+      <div class="img-hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('trackSection').scrollIntoView({behavior:'smooth'})">Enter Tracking Number ↓</button>
+        <button class="btn-outline" onclick="showPage('quote')">Book a Shipment</button>
+      </div>
+    </div>
+    <div class="img-hero-breadcrumb">Water Gate <span>›</span> Track Order</div>
+  </div>
+
+  <div class="track-layout" id="trackSection">
+    <div class="section-eyebrow">Real-Time Tracking</div>
+    <h2 class="section-title" style="margin-bottom:8px;">Track Your Shipment</h2>
+    <p style="font-size:15px;color:var(--gray);margin-bottom:40px;font-weight:300;">Enter your Water Gate tracking number below. Try <strong style="color:var(--gold);">WG-123456789</strong> or <strong style="color:var(--gold);">WG-987654321</strong> as demo numbers.</p>
+
+    <div class="track-box">
+      <p style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--gray);margin-bottom:8px;">Tracking Number</p>
+      <div class="track-input-row">
+        <input type="text" id="trackInput" class="form-input" placeholder="WG-000000000" maxlength="15" oninput="this.value=this.value.toUpperCase()">
+        <button class="track-btn" onclick="trackShipment()">Track Now</button>
+      </div>
+      <p style="font-size:12px;color:var(--gray);margin-top:16px;font-weight:300;">Your tracking number is found in your confirmation email · Format: <strong style="color:var(--gold);">WG-XXXXXXXXX</strong></p>
+    </div>
+
+    <div class="track-result" id="trackResult"></div>
+    <div class="track-not-found" id="trackNotFound">
+      <div class="nf-icon">🔍</div>
+      <h4>Tracking Number Not Found</h4>
+      <p>Please double-check your tracking number and try again.<br>Need help? Email us at <a href="mailto:info@watergate-logistics.com">info@watergate-logistics.com</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo" style="pointer-events:none;"><div class="logo-icon">WG</div><div class="logo-text"><span class="logo-name">Water Gate</span><span class="logo-sub">Consolidated Services</span></div></div><p>Delivering trusted logistics solutions across the United States. Registered in Georgia, serving America.</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" class="social-btn fb"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="https://instagram.com" target="_blank" class="social-btn ig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://linkedin.com" target="_blank" class="social-btn li"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://twitter.com" target="_blank" class="social-btn tw"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M20 4l-7.5 9.5M4 4l7.5 9.5-7.5 10.5h3.5l6-8 6 8H22L14.5 13.5"/></svg></a>
+          <a href="https://wa.me/17707001234" target="_blank" class="social-btn wa"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.58A12 12 0 0012 24c6.63 0 12-5.37 12-12 0-3.19-1.24-6.2-3.48-8.52zm-8.52 18c-1.79 0-3.54-.48-5.08-1.38l-.36-.22-3.7.94.99-3.6-.23-.37A9.94 9.94 0 012 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10zm5.44-7.35c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.48-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17 0-.37-.02-.57-.02s-.52.07-.79.37c-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.19-.57-.34z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('services')">Services</a></li><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('quote')">Get a Quote</a></li><li><a onclick="showPage('tracking')">Track Order</a></li></ul></div>
+      <div class="footer-col"><h5>Services</h5><ul><li><a onclick="showPage('services')">Domestic Freight</a></li><li><a onclick="showPage('services')">Parcel Delivery</a></li><li><a onclick="showPage('services')">Warehousing</a></li><li><a onclick="showPage('services')">Freight Brokerage</a></li><li><a onclick="showPage('services')">Supply Chain</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><ul><li><a href="mailto:info@watergate-logistics.com">info@watergate-logistics.com</a></li><li><a href="tel:+17707001234">+1 (770) 700-1234</a></li><li><a>267 Langley Dr, Suite 1063</a></li><li><a>Lawrenceville, GA 30046</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Water Gate Consolidated Services, LLC. All rights reserved.</p><p class="footer-legal">Domestic LLC · Georgia · Any Legal Purpose<br>267 Langley Dr, Suite 1063, Lawrenceville, GA 30046</p></div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ── PAGE NAVIGATION ── */
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active-link', a.dataset.page === page);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeMobileNav();
+  if (page === 'home') animateStats();
+}
+
+/* ── MOBILE MENU ── */
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileNav.classList.toggle('open');
+});
+function closeMobileNav() {
+  hamburger.classList.remove('open');
+  mobileNav.classList.remove('open');
+}
+
+/* ── STATS COUNTER ── */
+function animateStats() {
+  const nums = document.querySelectorAll('.stat-num[data-target]');
+  nums.forEach(el => {
+    if (el.dataset.static) return; // skip 24/7
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const isShort = el.dataset.format === 'short';
+    const duration = 1800;
+    const steps = 60;
+    const increment = target / steps;
+    let current = 0;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) { current = target; clearInterval(timer); }
+      let display = Math.floor(current);
+      if (isShort && display >= 1000) {
+        display = (display / 1000).toFixed(display % 1000 === 0 ? 0 : 1) + 'K';
+      }
+      el.textContent = display + suffix;
+    }, duration / steps);
+  });
+}
+
+// Run on load if home is active
+window.addEventListener('load', () => {
+  const statsBar = document.getElementById('statsBar');
+  if (!statsBar) return;
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { animateStats(); observer.disconnect(); }
+  }, { threshold: 0.3 });
+  observer.observe(statsBar);
+});
+
+/* ── QUOTE FORM ── */
+function submitQuote() {
+  const fname   = document.getElementById('q_fname').value.trim();
+  const lname   = document.getElementById('q_lname').value.trim();
+  const email   = document.getElementById('q_email').value.trim();
+  const phone   = document.getElementById('q_phone').value.trim();
+  const company = document.getElementById('q_company').value.trim();
+  const service = document.getElementById('q_service').value;
+  const origin  = document.getElementById('q_origin').value.trim();
+  const dest    = document.getElementById('q_dest').value.trim();
+  const weight  = document.getElementById('q_weight').value.trim();
+  const date    = document.getElementById('q_date').value;
+  const notes   = document.getElementById('q_notes').value.trim();
+  const errBox  = document.getElementById('quoteError');
+
+  // Validation
+  const errors = [];
+  if (!fname) errors.push('First name is required.');
+  if (!lname) errors.push('Last name is required.');
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('A valid email address is required.');
+  if (!service) errors.push('Please select a service type.');
+  if (!origin) errors.push('Origin city/state is required.');
+  if (!dest) errors.push('Destination city/state is required.');
+
+  if (errors.length > 0) {
+    errBox.innerHTML = errors.map(e => '• ' + e).join('<br>');
+    errBox.style.display = 'block';
+    errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return;
+  }
+  errBox.style.display = 'none';
+
+  const btn = document.getElementById('quoteSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  // Build email body for mailto
+  const ref = 'WGQ-' + Date.now().toString().slice(-6);
+  const subject = encodeURIComponent('New Quote Request — ' + fname + ' ' + lname + ' [' + ref + ']');
+  const body = encodeURIComponent(
+    'WATER GATE CONSOLIDATED SERVICES — QUOTE REQUEST\n' +
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n' +
+    'Reference #: ' + ref + '\n\n' +
+    'CUSTOMER DETAILS\n' +
+    'Name:    ' + fname + ' ' + lname + '\n' +
+    'Email:   ' + email + '\n' +
+    'Phone:   ' + (phone || 'Not provided') + '\n' +
+    'Company: ' + (company || 'Not provided') + '\n\n' +
+    'SHIPMENT DETAILS\n' +
+    'Service:     ' + service + '\n' +
+    'Origin:      ' + origin + '\n' +
+    'Destination: ' + dest + '\n' +
+    'Weight:      ' + (weight ? weight + ' lbs' : 'Not provided') + '\n' +
+    'Ship Date:   ' + (date || 'Not specified') + '\n\n' +
+    'ADDITIONAL NOTES\n' +
+    (notes || 'None') + '\n\n' +
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n' +
+    'Sent from Water Gate website quote form'
+  );
+
+  // Open mailto (delivers to your email client)
+  window.location.href = 'mailto:info@watergate-logistics.com?subject=' + subject + '&body=' + body;
+
+  // Show success after short delay
+  setTimeout(() => {
+    document.getElementById('quoteFormWrap').style.display = 'none';
+    const successEl = document.getElementById('quoteSuccess');
+    successEl.style.display = 'block';
+    document.getElementById('confirmEmail').textContent = email;
+    document.getElementById('quoteRef').textContent = ref;
+    successEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 800);
+}
+
+/* ── ENTER KEY on quote inputs ── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('page-quote').classList.contains('active')) {
+    if (e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'SELECT') submitQuote();
+  }
+  if (e.key === 'Enter' && document.getElementById('page-tracking').classList.contains('active')) {
+    if (e.target.id === 'trackInput') trackShipment();
+  }
+});
+
+/* ── TRACKING ── */
+const shipments = {
+  'WG-123456789': {
+    service: 'Domestic Freight — FTL',
+    status: 'In Transit', statusClass: 'status-transit',
+    origin: 'Atlanta, GA', dest: 'Dallas, TX', eta: 'Jun 8, 2025',
+    weight: '4,200 lbs', events: [
+      { date: 'Jun 5, 2025 · 9:14 AM', event: 'Departed origin facility', loc: 'Atlanta, GA', done: false },
+      { date: 'Jun 5, 2025 · 6:30 AM', event: 'Shipment picked up by carrier', loc: 'Atlanta, GA', done: false },
+      { date: 'Jun 4, 2025 · 3:00 PM', event: 'Order confirmed & processed', loc: 'Water Gate HQ, Lawrenceville, GA', done: false },
+      { date: 'Jun 4, 2025 · 1:22 PM', event: 'Quote accepted & booking confirmed', loc: 'Online Portal', done: true }
+    ]
+  },
+  'WG-987654321': {
+    service: 'Last-Mile Parcel Delivery',
+    status: 'Out for Delivery', statusClass: 'status-delivery',
+    origin: 'Lawrenceville, GA', dest: 'Miami, FL', eta: 'Jun 6, 2025',
+    weight: '48 lbs', events: [
+      { date: 'Jun 6, 2025 · 8:00 AM', event: 'Out for delivery — arriving today', loc: 'Miami, FL', done: false },
+      { date: 'Jun 5, 2025 · 11:45 PM', event: 'Arrived at destination facility', loc: 'Miami, FL', done: false },
+      { date: 'Jun 5, 2025 · 2:00 PM', event: 'Departed Lawrenceville hub', loc: 'Lawrenceville, GA', done: false },
+      { date: 'Jun 5, 2025 · 8:30 AM', event: 'Package received at hub', loc: 'Lawrenceville, GA', done: true }
+    ]
+  }
+};
+
+function trackShipment() {
+  const input = document.getElementById('trackInput').value.trim().toUpperCase();
+  const resultEl = document.getElementById('trackResult');
+  const notFoundEl = document.getElementById('trackNotFound');
+  resultEl.style.display = 'none';
+  notFoundEl.style.display = 'none';
+
+  if (!input) {
+    notFoundEl.style.display = 'block';
+    notFoundEl.querySelector('h4').textContent = 'Please enter a tracking number';
+    return;
+  }
+
+  const data = shipments[input];
+  if (data) {
+    resultEl.innerHTML = `
+      <div class="track-header">
+        <div>
+          <div class="track-id">${input}</div>
+          <div style="font-size:12px;color:var(--gray);margin-top:4px;">${data.service}</div>
+        </div>
+        <div class="status-badge ${data.statusClass}">${data.status}</div>
+      </div>
+      <div class="track-body">
+        <div class="track-info-grid">
+          <div><div class="ti-label">Origin</div><div class="ti-value">${data.origin}</div></div>
+          <div><div class="ti-label">Destination</div><div class="ti-value">${data.dest}</div></div>
+          <div><div class="ti-label">Est. Delivery</div><div class="ti-value">${data.eta}</div></div>
+          <div><div class="ti-label">Total Weight</div><div class="ti-value">${data.weight}</div></div>
+          <div><div class="ti-label">Carrier</div><div class="ti-value">Water Gate Network</div></div>
+          <div><div class="ti-label">Last Updated</div><div class="ti-value">Just now</div></div>
+        </div>
+        <div class="timeline-label">Shipment Timeline</div>
+        <div class="timeline">
+          ${data.events.map(e => `
+            <div class="tl-item">
+              <div class="tl-dot${e.done ? ' done' : ''}"></div>
+              <div class="tl-date">${e.date}</div>
+              <div class="tl-event">${e.event}</div>
+              <div class="tl-loc">${e.loc}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(201,168,76,0.1);display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="mailto:info@watergate-logistics.com?subject=Enquiry on ${input}" style="display:inline-block;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);color:var(--gold);padding:12px 24px;border-radius:4px;font-size:13px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.2)'" onmouseout="this.style.background='rgba(201,168,76,0.1)'">📧 Email About This Shipment</a>
+          <a href="https://wa.me/17707001234?text=Hi, I need help with tracking number ${input}" target="_blank" style="display:inline-block;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.25);color:#25d366;padding:12px 24px;border-radius:4px;font-size:13px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='rgba(37,211,102,0.18)'" onmouseout="this.style.background='rgba(37,211,102,0.08)'">💬 WhatsApp Support</a>
+        </div>
+      </div>`;
+    resultEl.style.display = 'block';
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } else {
+    notFoundEl.querySelector('h4').textContent = 'Tracking Number Not Found';
+    notFoundEl.style.display = 'block';
+    notFoundEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+</script>
+</body>
+</html>
